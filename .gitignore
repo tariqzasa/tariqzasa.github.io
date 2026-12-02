@@ -1,0 +1,7 @@
+# Only the website itself is published. Working files stay on this Mac.
+.claude/
+.DS_Store
+docs/
+reports/
+research_notes/
+tools/
