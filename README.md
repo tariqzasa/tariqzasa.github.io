@@ -35,16 +35,20 @@ node tools/serve.js
 ```
 Then open http://localhost:4321 for English and http://localhost:4321/ar/ for Arabic.
 
-## Publish free on GitHub Pages
-1. Create a free account at github.com.
-2. Create a new public repository named `tariqasali.github.io`.
-3. Upload `index.html`, `styles.css`, `script.js`, and the `ar` and `assets` folders.
-4. Go to **Settings → Pages**, set Source to "Deploy from a branch", pick `main`, and Save.
-5. After about a minute, the site is live at `https://tariqasali.github.io`.
+## Live site
+- English: https://tariqzasa.github.io
+- Arabic: https://tariqzasa.github.io/ar/
+- Code: https://github.com/tariqzasa/tariqzasa.github.io (hosted free on GitHub Pages)
 
-**Optional custom domain (about $10/year):** buy `tariqasali.com`, for example from Cloudflare Registrar. Then enter it under **Settings → Pages → Custom domain** and follow GitHub's DNS instructions.
+## Updating the live site
+After editing `content.js` (or replacing the CV PDF), run these in this folder:
+```bash
+node tools/build.js
+git add -A && git commit -m "Update site" && git push
+```
+The live site updates about a minute later. Only the website files are published: `docs/`, `reports/`, `research_notes/` and `tools/` stay private on this Mac (see `.gitignore`).
 
-**After publishing:** set `SITE_URL` at the top of `tools/build.js` to your real address, run `node tools/build.js`, and upload the two pages again. This updates the LinkedIn preview and Google language links.
+**Custom domain later (optional, about $10/year):** buy a domain such as `tariqasali.com`. Add it under the repository's **Settings → Pages → Custom domain** and follow GitHub's DNS steps. Then set `SITE_URL` in `tools/build.js` to the new address and rebuild.
 
 ## Add to LinkedIn
 1. Go to your profile, then **Add profile section → Recommended → Add featured → Add a link**, and paste your site URL.
