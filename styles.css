@@ -286,3 +286,65 @@ html[dir="rtl"] .mailbox__addr { text-align: end; }
 button.btn { font: inherit; font-size: .96rem; font-weight: 600; }
 button.btn--ghost { background: transparent; }
 button.btn--ghost:hover { background: var(--ink); color: var(--bg); }
+
+/* =========================================================
+   Compact layout: less empty space, more on screen at once
+   ========================================================= */
+.section { padding-block: clamp(36px, 5vw, 64px); }
+.h2 { margin-bottom: .6em; }
+.hero { padding-block: clamp(28px, 4.5vw, 56px) clamp(28px, 4vw, 48px); gap: clamp(24px, 4vw, 48px); }
+.lead { margin-bottom: .9rem; }
+.elig { margin-bottom: 1.2rem; }
+.glance { padding: 22px 24px; }
+.facts { gap: 8px; }
+.facts div { padding-top: 8px; }
+
+/* Soft brand wash behind the top of the page */
+body { background:
+  radial-gradient(900px 420px at 85% -80px, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+  radial-gradient(700px 360px at -10% 0, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%),
+  var(--bg) no-repeat; }
+
+/* Experience: two-column card grid; current role spans the full width */
+@media (min-width: 900px) {
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .timeline::before, .tl__dot { display: none; }
+  .tl { padding: 0; }
+  .tl:first-child { grid-column: 1 / -1; }
+  .tl__card { height: 100%; }
+}
+.tl__card { padding: 18px 22px; }
+.tl:first-child .tl__card { background: linear-gradient(135deg, var(--surface) 60%, var(--primary-soft)); }
+.tl__org { margin-bottom: 8px; }
+.tl li { margin-bottom: 2px; }
+
+/* Entrepreneurship */
+.venture { gap: clamp(24px, 4vw, 40px); }
+.factsheet { padding: 20px 24px; }
+.factsheet dl div { padding: 9px 0; }
+
+/* Education + activities side by side */
+.edu-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 40px); align-items: start; }
+.edu li { padding: 14px 0; grid-template-columns: 110px 1fr auto; gap: 16px; }
+.acts-card { padding: 22px 24px; margin-top: 8px; }
+.acts__title { margin: 0 0 6px; }
+.acts { border-top: 0; }
+.acts li { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+.acts li:last-child { border-bottom: 0; }
+.acts span { font-size: .93rem; }
+
+/* Skills */
+.skills { gap: 24px; }
+.skill-groups { gap: 20px 28px; }
+
+/* Contact */
+.contact__inner { gap: clamp(24px, 4vw, 48px); }
+.footer__inner { padding-block: 18px; }
+
+@media (max-width: 900px) {
+  .edu-grid { grid-template-columns: 1fr; }
+  .acts-card { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .edu li { grid-template-columns: 1fr; gap: 2px; }
+}
