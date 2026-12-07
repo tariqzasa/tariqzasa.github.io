@@ -348,3 +348,98 @@ body { background:
 @media (max-width: 560px) {
   .edu li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* =========================================================
+   Executive band design (option A)
+   ========================================================= */
+:root { --band-1: #1B1630; --band-2: #2E2152; --band-3: #4A2F7A; --band-ink: #FFFFFF; --band-soft: #D6D1E6; --band-accent: #C7B5E6; }
+body { background: var(--bg); }
+
+/* Dark header that flows into the hero band */
+.nav { background: color-mix(in srgb, var(--band-1) 92%, transparent); border-bottom-color: rgba(255,255,255,.06); }
+.nav.is-scrolled { border-bottom-color: rgba(255,255,255,.12); }
+.mark { background: #fff; color: var(--band-3); }
+.nav__links a { color: rgba(255,255,255,.78); }
+.nav__links a:hover, .nav__links a.is-active { color: #fff; background: rgba(255,255,255,.1); }
+.navcv { background: #fff; color: var(--band-2); }
+.navcv:hover { background: var(--band-accent); }
+.lang { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.lang:hover { border-color: #fff; color: #fff; }
+.menu { background: transparent; border-color: rgba(255,255,255,.3); }
+.menu span { background: #fff; }
+
+/* Hero band */
+.hero-band { position: relative; overflow: hidden; color: var(--band-ink);
+  background: radial-gradient(700px 360px at 85% 0, rgba(155, 91, 214, .55), transparent 70%),
+              linear-gradient(135deg, var(--band-1) 0%, var(--band-2) 55%, var(--band-3) 100%); }
+.hero-band::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 65%); mask-image: linear-gradient(90deg, transparent, #000 65%); }
+html[dir="rtl"] .hero-band::after { -webkit-mask-image: linear-gradient(270deg, transparent, #000 65%); mask-image: linear-gradient(270deg, transparent, #000 65%); }
+.hero { position: relative; z-index: 1; grid-template-columns: 1.6fr 1fr; padding-block: clamp(36px, 5vw, 64px) clamp(96px, 10vw, 128px); }
+.hero-band .eyebrow { color: var(--band-accent); }
+.hero-band .name { color: #fff; }
+.hero-band .role { color: #DCCDF7; }
+.hero-band .lead { color: var(--band-soft); }
+.hero-band .elig li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; }
+.hero-band .elig li::before { background: var(--band-accent); }
+.btn--light { background: #fff; color: var(--band-2); }
+.btn--light:hover { background: var(--band-accent); }
+.btn--outline-light { border-color: rgba(255,255,255,.55); color: #fff; }
+.btn--outline-light:hover { background: #fff; color: var(--band-2); }
+.hero-band :focus-visible { outline-color: #fff; }
+
+/* Monogram tile */
+.tile { justify-self: end; position: relative; display: grid; place-items: center; width: clamp(180px, 20vw, 240px); aspect-ratio: 1;
+  border-radius: 32px; background: linear-gradient(160deg, #9B7BD0, #5B3F8E); transform: rotate(3deg);
+  box-shadow: 0 0 0 10px rgba(255,255,255,.07), 0 34px 60px -22px rgba(0,0,0,.65); }
+html[dir="rtl"] .tile { transform: rotate(-3deg); }
+.tile span { font: 800 clamp(3.4rem, 6vw, 4.6rem) "Montserrat", sans-serif; color: #fff; letter-spacing: -.02em; }
+.tile .badge-ok { position: absolute; bottom: -14px; inset-inline-start: 50%; translate: -50% 0; white-space: nowrap; font-style: normal;
+  background: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.4); transform: rotate(-3deg); }
+html[dir="rtl"] .tile .badge-ok { translate: 50% 0; transform: rotate(3deg); }
+
+/* Floating info cards over the band edge */
+.glance-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(-80px, -8vw, -64px); }
+.gcard { padding: 18px 20px; border-color: #ECE7F4; box-shadow: 0 18px 40px -18px rgba(40, 20, 80, .35); }
+.gcard small { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+html[lang="ar"] .gcard small { font-size: .82rem; letter-spacing: 0; text-transform: none; }
+.gcard b { display: block; margin-top: 6px; font-size: .95rem; line-height: 1.4; }
+.glance-row + .section { padding-top: clamp(36px, 5vw, 56px); }
+
+/* Experience cards with company initials */
+.tl__card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; border-inline-start-width: 1px; border-color: #ECE7F4; }
+.tl__card > :not(.tl__av) { grid-column: 2; }
+.tl__av { grid-row: 1 / span 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--band-3)); color: #fff; font: 700 .82rem "Montserrat", sans-serif; }
+.tl:first-child .tl__card { background: linear-gradient(135deg, var(--surface) 55%, var(--primary-soft)); border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); }
+.tl--earlier .tl__av { background: var(--bg-2); color: var(--primary-2); }
+.tl:hover .tl__card { border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); }
+
+/* Section kickers get a little more presence */
+.kicker::before { width: 28px; height: 3px; border-radius: 2px; }
+
+/* Responsive */
+@media (max-width: 980px) { .glance-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .nav__links { background: var(--band-1); border-bottom-color: rgba(255,255,255,.1); }
+  .nav__links a { border-bottom-color: rgba(255,255,255,.1); }
+  .nav__links a:hover, .nav__links a.is-active { color: var(--band-accent); }
+  .hero { grid-template-columns: 1fr; padding-bottom: 96px; }
+  .tile { display: none; }
+}
+@media (max-width: 560px) {
+  .glance-row { grid-template-columns: 1fr; gap: 10px; }
+  .tl__card { grid-template-columns: 36px 1fr; }
+  .tl__av { width: 36px; height: 36px; border-radius: 10px; font-size: .72rem; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gcard { border-color: var(--line); }
+  :root:not([data-theme="light"]) .tl__card { border-color: var(--line); }
+}
+.tl__card { align-content: start; }
+@media (max-width: 560px) {
+  .glance-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gcard { padding: 14px; }
+  .gcard b { font-size: .86rem; }
+}
